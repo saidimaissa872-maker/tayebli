@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153d32">
+  <title>Administration — TAYEBLI</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/dashboard.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-page="admin">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/"><span class="brand-mark">T</span><span class="brand-word">TAYEBLI<small>ADMINISTRATION</small></span></a>
+      <div class="sidebar-label" data-fr="GESTION DE LA PLATEFORME" data-ar="إدارة المنصة">GESTION DE LA PLATEFORME</div>
+      <nav class="side-nav">
+        <button class="active" type="button" data-admin-tab="overview"><span class="side-icon">◫</span><span data-fr="Vue d'ensemble" data-ar="نظرة عامة">Vue d'ensemble</span></button>
+        <button type="button" data-admin-tab="providers"><span class="side-icon">✓</span><span data-fr="Prestataires" data-ar="مقدمو الخدمات">Prestataires</span></button>
+        <button type="button" data-admin-tab="services"><span class="side-icon">◇</span><span data-fr="Services" data-ar="الخدمات">Services</span></button>
+        <button type="button" data-admin-tab="bookings"><span class="side-icon">▣</span><span data-fr="Réservations" data-ar="الحجوزات">Réservations</span></button>
+        <button type="button" data-admin-tab="commissions"><span class="side-icon">٪</span><span data-fr="Commissions" data-ar="العمولات">Commissions</span></button>
+        <button type="button" data-admin-tab="users"><span class="side-icon">◎</span><span data-fr="Comptes" data-ar="الحسابات">Comptes</span></button>
+        <button type="button" data-admin-tab="disputes"><span class="side-icon">⚑</span><span data-fr="Réclamations" data-ar="الشكاوى">Réclamations</span></button>
+      </nav>
+      <div class="side-bottom" data-fr="Les actions d'administration sont journalisées." data-ar="يتم تسجيل إجراءات الإدارة.">Les actions d'administration sont journalisées.</div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <span class="topbar-title" data-fr="Console d'administration" data-ar="لوحة الإدارة">Console d'administration</span>
+        <div class="topbar-actions">
+          <button class="button-secondary" type="button" data-language-toggle>عربي</button>
+          <span class="user-chip"><span class="avatar" id="userInitials">A</span><span id="userName">Admin</span></span>
+          <button class="icon-button" type="button" data-logout aria-label="Déconnexion" title="Déconnexion">↪</button>
+        </div>
+      </header>
+      <div class="main-content" id="adminWorkspace">
+        <div class="page-heading">
+          <div><span class="eyebrow" data-fr="PILOTAGE TAYEBLI" data-ar="إدارة طيبلي">PILOTAGE TAYEBLI</span><h1 data-fr="Vue d'ensemble" data-ar="نظرة عامة">Vue d'ensemble</h1><p data-fr="Suivez l'activité, validez les professionnels et gardez le contrôle des réservations et commissions." data-ar="تابع النشاط، ووافق على مقدمي الخدمات، وأدر الحجوزات والعمولات.">Suivez l'activité, validez les professionnels et gardez le contrôle des réservations et commissions.</p></div>
+          <span class="badge active" data-fr="Accès administrateur sécurisé" data-ar="دخول إداري آمن">Accès administrateur sécurisé</span>
+        </div>
+        <section class="grid stats-grid">
+          <article class="stat-card"><div class="stat-label" data-fr="Comptes actifs" data-ar="الحسابات النشطة">Comptes actifs</div><div class="stat-value" id="statUsers">—</div><div class="stat-foot" data-fr="Clients et prestataires" data-ar="العملاء ومقدمو الخدمات">Clients et prestataires</div></article>
+          <article class="stat-card"><div class="stat-label" data-fr="Prestataires actifs" data-ar="مقدمو الخدمات النشطون">Prestataires actifs</div><div class="stat-value" id="statProviders">—</div><div class="stat-foot" data-fr="Comptes actifs" data-ar="حسابات نشطة">Comptes actifs</div></article>
+          <article class="stat-card"><div class="stat-label" data-fr="Réservations" data-ar="الحجوزات">Réservations</div><div class="stat-value" id="statBookings">—</div><div class="stat-foot" data-fr="Toutes périodes" data-ar="كل الفترات">Toutes périodes</div></article>
+          <article class="stat-card"><div class="stat-label" data-fr="Commissions générées" data-ar="العمولات المحصلة">Commissions générées</div><div class="stat-value" id="statCommission">—</div><div class="stat-foot" data-fr="Sur les paiements confirmés" data-ar="على المدفوعات المؤكدة">Sur les paiements confirmés</div></article>
+        </section>
+        <nav class="tabs" aria-label="Sections d'administration">
+          <button class="tab active" type="button" data-admin-tab="overview" data-fr="Aperçu" data-ar="نظرة عامة">Aperçu</button>
+          <button class="tab" type="button" data-admin-tab="providers"><span data-fr="Prestataires" data-ar="مقدمو الخدمات">Prestataires</span> <span id="adminProvidersCount">0</span></button>
+          <button class="tab" type="button" data-admin-tab="services"><span data-fr="Services" data-ar="الخدمات">Services</span> <span id="adminServicesCount">0</span></button>
+          <button class="tab" type="button" data-admin-tab="bookings" data-fr="Réservations" data-ar="الحجوزات">Réservations</button>
+          <button class="tab" type="button" data-admin-tab="commissions" data-fr="Commissions" data-ar="العمولات">Commissions</button>
+          <button class="tab" type="button" data-admin-tab="users" data-fr="Comptes" data-ar="الحسابات">Comptes</button>
+          <button class="tab" type="button" data-admin-tab="disputes"><span data-fr="Réclamations" data-ar="الشكاوى">Réclamations</span> <span id="adminPending">0</span></button>
+        </nav>
+        <section class="admin-panel" data-admin-panel="overview">
+          <div class="content-grid">
+            <section class="panel"><div class="panel-head"><h2 data-fr="À traiter en priorité" data-ar="بحاجة إلى مراجعة">À traiter en priorité</h2></div><div class="panel-body"><div class="list" id="adminOverview"><div class="empty" data-fr="Chargement…" data-ar="جارٍ التحميل…">Chargement…</div></div></div></section>
+            <section class="panel"><div class="panel-head"><h2 data-fr="Repères de gestion" data-ar="مؤشرات الإدارة">Repères de gestion</h2></div><div class="panel-body"><div class="notice" data-fr="Les commissions sont calculées uniquement sur les paiements vérifiés par le webhook Chargily." data-ar="تُحسب العمولات على المدفوعات المؤكدة عبر إشعار Chargily فقط.">Les commissions sont calculées uniquement sur les paiements vérifiés par le webhook Chargily.</div><p style="color:var(--muted);font-size:10px;line-height:1.8" data-fr="Les validations et changements de statut sont enregistrés dans le journal d'audit. Les virements aux prestataires restent à effectuer selon votre procédure de règlement." data-ar="يتم تسجيل الموافقات وتغييرات الحالة في سجل التدقيق. تُجرى تحويلات مقدمي الخدمات وفق إجراءات التسوية الخاصة بك.">Les validations et changements de statut sont enregistrés dans le journal d'audit. Les virements aux prestataires restent à effectuer selon votre procédure de règlement.</p></div></section>
+          </div>
+        </section>
+        <section class="admin-panel panel" data-admin-panel="providers" hidden><div class="panel-head"><h2 data-fr="Profils prestataires" data-ar="ملفات مقدمي الخدمات">Profils prestataires</h2></div><div class="panel-body"><div class="list" id="adminProviders"></div></div></section>
+        <section class="admin-panel panel" data-admin-panel="services" hidden><div class="panel-head"><h2 data-fr="Modération des services" data-ar="مراجعة الخدمات">Modération des services</h2></div><div class="panel-body"><div class="list" id="adminServices"></div></div></section>
+        <section class="admin-panel panel" data-admin-panel="bookings" hidden><div class="panel-head"><h2 data-fr="Toutes les réservations" data-ar="جميع الحجوزات">Toutes les réservations</h2></div><div class="panel-body"><div class="list" id="adminBookings"></div></div></section>
+        <section class="admin-panel panel" data-admin-panel="commissions" hidden><div class="panel-head"><h2 data-fr="Commissions par catégorie" data-ar="العمولات حسب الفئة">Commissions par catégorie</h2></div><div class="panel-body"><div class="list" id="adminCommissions"></div></div></section>
+        <section class="admin-panel panel" data-admin-panel="users" hidden><div class="panel-head"><h2 data-fr="Comptes de la plateforme" data-ar="حسابات المنصة">Comptes de la plateforme</h2></div><div class="panel-body" id="adminUsers"></div></section>
+        <section class="admin-panel panel" data-admin-panel="disputes" hidden><div class="panel-head"><h2 data-fr="Réclamations clients" data-ar="شكاوى العملاء">Réclamations clients</h2></div><div class="panel-body"><div class="list" id="adminDisputes"></div></div></section>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/dashboard.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+.env
+.git
+.gitignore
+.dockerignore
+node_modules
+data
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+npm-debug.log*
+test

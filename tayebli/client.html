@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153d32">
+  <title>Espace client — TAYEBLI</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/dashboard.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-page="client">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/"><span class="brand-mark">T</span><span class="brand-word">TAYEBLI<small>ESPACE CLIENT</small></span></a>
+      <div class="sidebar-label" data-fr="MON ESPACE" data-ar="مساحتي">MON ESPACE</div>
+      <nav class="side-nav">
+        <a class="active" href="#reservations"><span class="side-icon">▣</span><span data-fr="Mes réservations" data-ar="حجوزاتي">Mes réservations</span></a>
+        <a href="#favorites"><span class="side-icon">♡</span><span data-fr="Mes favoris" data-ar="مفضلتي">Mes favoris</span></a>
+        <a href="#notifications"><span class="side-icon">♧</span><span data-fr="Notifications" data-ar="الإشعارات">Notifications</span></a>
+        <a href="/"><span class="side-icon">⌕</span><span data-fr="Explorer les services" data-ar="اكتشف الخدمات">Explorer les services</span></a>
+      </nav>
+      <div class="side-bottom">نتا أفرح، خليها علينا<br>Profitez, on s'occupe du reste.</div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <span class="topbar-title" data-fr="Mon espace" data-ar="مساحتي">Mon espace</span>
+        <div class="topbar-actions">
+          <button class="button-secondary" type="button" data-language-toggle>عربي</button>
+          <button class="button-secondary" type="button" id="pushButton" data-fr="Activer les notifications" data-ar="تفعيل الإشعارات">Activer les notifications</button>
+          <span class="user-chip"><span class="avatar" id="userInitials">T</span><span id="userName">TAYEBLI</span></span>
+          <button class="icon-button" type="button" data-logout aria-label="Déconnexion" title="Déconnexion">↪</button>
+        </div>
+      </header>
+      <div class="main-content">
+        <div class="page-heading">
+          <div><span class="eyebrow" data-fr="VOTRE QUOTIDIEN, EN MIEUX" data-ar="يومك، بكل سهولة">VOTRE QUOTIDIEN, EN MIEUX</span><h1 data-fr="Bienvenue dans votre espace" data-ar="مرحباً بك في مساحتك">Bienvenue dans votre espace</h1><p data-fr="Suivez vos demandes, retrouvez vos adresses préférées et gérez vos réservations en toute simplicité." data-ar="تابع طلباتك، واكتشف خدماتك المفضلة، وأدر حجوزاتك بكل سهولة.">Suivez vos demandes, retrouvez vos adresses préférées et gérez vos réservations en toute simplicité.</p></div>
+          <a class="button" href="/" data-fr="Découvrir les services ↗" data-ar="اكتشف الخدمات ↗">Découvrir les services ↗</a>
+        </div>
+        <section id="reservations" class="panel">
+          <div class="panel-head"><h2 data-fr="Mes réservations et commandes" data-ar="حجوزاتي وطلباتي">Mes réservations et commandes</h2></div>
+          <div class="panel-body"><div class="list" id="clientBookings"><div class="empty" data-fr="Chargement de vos réservations…" data-ar="جارٍ تحميل حجوزاتك…">Chargement de vos réservations…</div></div></div>
+        </section>
+        <section id="favorites" class="panel">
+          <div class="panel-head"><h2 data-fr="Mes adresses favorites" data-ar="عناويني المفضلة">Mes adresses favorites</h2></div>
+          <div class="panel-body"><div class="list" id="clientFavorites"><div class="empty" data-fr="Chargement de vos favoris…" data-ar="جارٍ تحميل مفضلتك…">Chargement de vos favoris…</div></div></div>
+        </section>
+        <section id="notifications" class="panel">
+          <div class="panel-head"><h2 data-fr="Notifications récentes" data-ar="أحدث الإشعارات">Notifications récentes</h2></div>
+          <div class="panel-body" id="notificationsList"><div class="empty" data-fr="Chargement…" data-ar="جارٍ التحميل…">Chargement…</div></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/dashboard.js" defer></script>
+</body>
+</html>

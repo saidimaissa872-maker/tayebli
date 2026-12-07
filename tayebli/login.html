@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153d32">
+  <title>Connexion — TAYEBLI</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/dashboard.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-page="auth">
+  <main class="auth-page">
+    <section class="auth-aside">
+      <a class="brand" href="/"><span class="brand-mark">T</span><span class="brand-word">TAYEBLI<small>LES BONS MOMENTS, SIMPLIFIÉS</small></span></a>
+      <div>
+        <span class="eyebrow" style="color:#ecd7b1" data-fr="VOTRE QUOTIDIEN, EN MIEUX" data-ar="يومك، بكل سهولة">VOTRE QUOTIDIEN, EN MIEUX</span>
+        <h1 data-fr="Les bons moments, sans le stress." data-ar="لحظات أجمل، بلا تعب.">Les bons moments, sans le stress.</h1>
+        <p data-fr="Retrouvez les services qui facilitent votre quotidien, les talents près de chez vous et les réservations qui vous ressemblent." data-ar="اكتشف الخدمات التي تسهّل يومك، والمواهب القريبة منك، والحجوزات التي تناسبك.">Retrouvez les services qui facilitent votre quotidien, les talents près de chez vous et les réservations qui vous ressemblent.</p>
+        <div class="auth-slogan">نتا أفرح، خليها علينا · Profitez, on s'occupe du reste.</div>
+      </div>
+      <a href="/" style="position:relative;z-index:1;color:#d0dbd2;font-size:10px" data-fr="← Retour à l'accueil" data-ar="العودة إلى الرئيسية →">← Retour à l'accueil</a>
+    </section>
+    <section class="auth-card-wrap">
+      <div class="auth-card">
+        <div class="topbar-actions" style="justify-content:flex-end;margin-bottom:26px">
+          <button class="button-secondary" type="button" data-language-toggle>عربي</button>
+        </div>
+        <div id="authAlert" class="notice" hidden></div>
+        <h2 data-fr="Bienvenue chez vous" data-ar="أهلاً بك">Bienvenue chez vous</h2>
+        <p data-fr="Connectez-vous ou créez votre espace TAYEBLI." data-ar="سجّل الدخول أو أنشئ حسابك في طيبلي.">Connectez-vous ou créez votre espace TAYEBLI.</p>
+        <div class="auth-toggle" role="tablist">
+          <button class="active" type="button" data-auth-tab="login" data-fr="Connexion" data-ar="تسجيل الدخول">Connexion</button>
+          <button type="button" data-auth-tab="register" data-fr="Créer un compte" data-ar="إنشاء حساب">Créer un compte</button>
+        </div>
+        <form class="auth-form" id="loginForm">
+          <div class="field"><label for="loginIdentifier" data-fr="E-mail ou téléphone" data-ar="البريد الإلكتروني أو الهاتف">E-mail ou téléphone</label><input id="loginIdentifier" name="identifier" autocomplete="username" required maxlength="254"></div>
+          <div class="field"><label for="loginPassword" data-fr="Mot de passe" data-ar="كلمة المرور">Mot de passe</label><input id="loginPassword" name="password" type="password" autocomplete="current-password" required maxlength="128"></div>
+          <button class="button" type="submit" data-fr="Se connecter" data-ar="تسجيل الدخول">Se connecter</button>
+        </form>
+        <form class="auth-form" id="registerForm" hidden>
+          <div class="field"><label for="registerName" data-fr="Nom et prénom" data-ar="الاسم الكامل">Nom et prénom</label><input id="registerName" name="name" autocomplete="name" required minlength="2" maxlength="120"></div>
+          <div class="field"><label for="registerEmail" data-fr="Adresse e-mail" data-ar="البريد الإلكتروني">Adresse e-mail</label><input id="registerEmail" name="email" type="email" autocomplete="email" required maxlength="254"></div>
+          <div class="field"><label for="registerPhone" data-fr="Téléphone" data-ar="رقم الهاتف">Téléphone</label><input id="registerPhone" name="phone" type="tel" autocomplete="tel" placeholder="+213" required maxlength="24"></div>
+          <div class="field"><label for="registerRole" data-fr="Type de compte" data-ar="نوع الحساب">Type de compte</label><select id="registerRole" name="role"><option value="client" data-fr="Client" data-ar="عميل">Client</option><option value="provider" data-fr="Prestataire" data-ar="مقدم خدمة">Prestataire</option></select></div>
+          <div class="field"><label for="registerPassword" data-fr="Mot de passe (12 caractères minimum)" data-ar="كلمة المرور (12 حرفاً على الأقل)">Mot de passe (12 caractères minimum)</label><input id="registerPassword" name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="128"></div>
+          <button class="button" type="submit" data-fr="Créer mon compte" data-ar="إنشاء حسابي">Créer mon compte</button>
+        </form>
+        <p class="auth-foot" data-fr="En créant un compte, vous acceptez les conditions d'utilisation et la politique de confidentialité de la plateforme." data-ar="بإنشاء حساب، فإنك توافق على شروط الاستخدام وسياسة الخصوصية.">En créant un compte, vous acceptez les conditions d'utilisation et la politique de confidentialité de la plateforme.</p>
+      </div>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/dashboard.js" defer></script>
+</body>
+</html>

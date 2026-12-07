@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153d32">
+  <title>Espace prestataire — TAYEBLI</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/dashboard.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-page="provider">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/"><span class="brand-mark">T</span><span class="brand-word">TAYEBLI<small>ESPACE PRESTATAIRE</small></span></a>
+      <div class="sidebar-label" data-fr="MON ACTIVITÉ" data-ar="نشاطي">MON ACTIVITÉ</div>
+      <nav class="side-nav">
+        <a class="active" href="#requests"><span class="side-icon">▣</span><span data-fr="Demandes" data-ar="الطلبات">Demandes</span></a>
+        <a href="#services"><span class="side-icon">◇</span><span data-fr="Mes services" data-ar="خدماتي">Mes services</span></a>
+        <a href="#profile"><span class="side-icon">○</span><span data-fr="Profil professionnel" data-ar="الملف المهني">Profil professionnel</span></a>
+        <a href="#availability"><span class="side-icon">◷</span><span data-fr="Disponibilités" data-ar="أوقات التوفر">Disponibilités</span></a>
+        <a href="#notifications"><span class="side-icon">♧</span><span data-fr="Notifications" data-ar="الإشعارات">Notifications</span></a>
+      </nav>
+      <div class="side-bottom" data-fr="Votre savoir-faire mérite d'être découvert." data-ar="مهاراتك تستحق أن يكتشفها الجميع.">Votre savoir-faire mérite d'être découvert.</div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <span class="topbar-title" data-fr="Espace prestataire" data-ar="مساحة مقدم الخدمة">Espace prestataire</span>
+        <div class="topbar-actions">
+          <button class="button-secondary" type="button" data-language-toggle>عربي</button>
+          <button class="button-secondary" type="button" id="pushButton" data-fr="Activer les notifications" data-ar="تفعيل الإشعارات">Activer les notifications</button>
+          <span class="user-chip"><span class="avatar" id="userInitials">T</span><span id="userName">TAYEBLI</span></span>
+          <button class="icon-button" type="button" data-logout aria-label="Déconnexion" title="Déconnexion">↪</button>
+        </div>
+      </header>
+      <div class="main-content" id="providerWorkspace">
+        <div class="page-heading">
+          <div><span class="eyebrow" data-fr="FAITES GRANDIR VOTRE ACTIVITÉ" data-ar="طوّر نشاطك">FAITES GRANDIR VOTRE ACTIVITÉ</span><h1 data-fr="Votre activité, en un coup d'œil" data-ar="نشاطك في لمحة">Votre activité, en un coup d'œil</h1><p data-fr="Présentez vos services, gérez les disponibilités et répondez aux clients depuis un seul endroit." data-ar="اعرض خدماتك، وأدر أوقات التوفر، وتواصل مع العملاء من مكان واحد.">Présentez vos services, gérez les disponibilités et répondez aux clients depuis un seul endroit.</p></div>
+          <span id="providerReviewStatus"></span>
+        </div>
+        <div class="notice" id="providerApprovalNote" hidden data-fr="Votre profil professionnel est en cours de vérification. Il sera visible aux clients après validation par TAYEBLI." data-ar="ملفك المهني قيد المراجعة. سيظهر للعملاء بعد موافقة إدارة طيبلي.">Votre profil professionnel est en cours de vérification. Il sera visible aux clients après validation par TAYEBLI.</div>
+        <section class="grid stats-grid">
+          <article class="stat-card"><div class="stat-label" data-fr="Demandes en attente" data-ar="طلبات قيد الانتظار">Demandes en attente</div><div class="stat-value" id="providerPendingCount">—</div><div class="stat-foot" data-fr="À traiter" data-ar="بانتظار المعالجة">À traiter</div></article>
+          <article class="stat-card"><div class="stat-label" data-fr="Services publiés / en revue" data-ar="الخدمات المنشورة / قيد المراجعة">Services publiés / en revue</div><div class="stat-value" id="providerServiceCount">—</div><div class="stat-foot" data-fr="Votre catalogue" data-ar="قائمة خدماتك">Votre catalogue</div></article>
+          <article class="stat-card"><div class="stat-label" data-fr="Commissions plateforme" data-ar="عمولة المنصة">Commissions plateforme</div><div class="stat-value" id="providerCommission">—</div><div class="stat-foot" data-fr="Sur vos réservations payées" data-ar="على الحجوزات المدفوعة">Sur vos réservations payées</div></article>
+          <article class="stat-card"><div class="stat-label" data-fr="Revenu prestataire estimé" data-ar="صافي مستحقاتك">Revenu prestataire estimé</div><div class="stat-value" id="providerNet">—</div><div class="stat-foot" data-fr="Après commission, hors frais du prestataire de paiement" data-ar="بعد العمولة، باستثناء رسوم مزود الدفع">Après commission, hors frais du prestataire de paiement</div></article>
+        </section>
+        <div class="notice"><span data-fr="Chiffre d'affaires payé :" data-ar="إجمالي المدفوعات:">Chiffre d'affaires payé :</span> <strong id="providerGross">—</strong>. <span data-fr="Les reversements sont effectués selon les modalités convenues avec TAYEBLI." data-ar="تتم التسويات وفق الاتفاق مع طيبلي.">Les reversements sont effectués selon les modalités convenues avec TAYEBLI.</span></div>
+        <section class="panel" id="requests">
+          <div class="panel-head"><h2 data-fr="Demandes et commandes" data-ar="طلبات الحجز والطلبات">Demandes et commandes</h2></div>
+          <div class="panel-body"><div class="list" id="providerBookings"><div class="empty" data-fr="Chargement…" data-ar="جارٍ التحميل…">Chargement…</div></div></div>
+        </section>
+        <section class="panel" id="profile">
+          <div class="panel-head"><h2 data-fr="Profil professionnel" data-ar="الملف المهني">Profil professionnel</h2></div>
+          <div class="panel-body">
+            <form class="form-grid" id="providerProfileForm">
+              <div class="field"><label for="businessName" data-fr="Nom professionnel" data-ar="الاسم المهني">Nom professionnel</label><input id="businessName" name="businessName" required minlength="2" maxlength="140"></div>
+              <div class="field"><label for="contactPhone" data-fr="Téléphone professionnel" data-ar="هاتف العمل">Téléphone professionnel</label><input id="contactPhone" name="contactPhone" type="tel" maxlength="24"></div>
+              <div class="field"><label for="city" data-fr="Ville" data-ar="المدينة">Ville</label><input id="city" name="city" required minlength="2" maxlength="100"></div>
+              <div class="field"><label for="wilaya" data-fr="Wilaya" data-ar="الولاية">Wilaya</label><input id="wilaya" name="wilaya" required minlength="2" maxlength="100"></div>
+              <div class="field full"><label for="address" data-fr="Adresse" data-ar="العنوان">Adresse</label><input id="address" name="address" maxlength="250"></div>
+              <div class="field full"><label for="bio" data-fr="Présentation" data-ar="نبذة تعريفية">Présentation</label><textarea id="bio" name="bio" maxlength="2000"></textarea></div>
+              <div class="form-actions"><button class="button" type="submit" data-fr="Enregistrer mon profil" data-ar="حفظ الملف">Enregistrer mon profil</button></div>
+            </form>
+          </div>
+        </section>
+        <div class="content-grid">
+          <section class="panel" id="services">
+            <div class="panel-head"><h2 data-fr="Mes services" data-ar="خدماتي">Mes services</h2></div>
+            <div class="panel-body"><div class="list" id="providerServices"></div></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h2 data-fr="Ajouter un service" data-ar="إضافة خدمة">Ajouter un service</h2></div>
+            <div class="panel-body">
+              <form class="form-grid" id="providerServiceForm">
+                <div class="field full"><label for="serviceTitle" data-fr="Nom du service (français)" data-ar="اسم الخدمة (بالفرنسية)">Nom du service (français)</label><input id="serviceTitle" name="titleFr" required minlength="2" maxlength="140"></div>
+                <div class="field full"><label for="serviceTitleAr" data-fr="Nom du service (arabe)" data-ar="اسم الخدمة (بالعربية)">Nom du service (arabe)</label><input id="serviceTitleAr" name="titleAr" maxlength="140" dir="auto"></div>
+                <div class="field"><label for="serviceCategory" data-fr="Catégorie" data-ar="الفئة">Catégorie</label><select id="serviceCategory" name="categoryId" required></select></div>
+                <div class="field"><label for="servicePrice" data-fr="Prix (DZD)" data-ar="السعر (دج)">Prix (DZD)</label><input id="servicePrice" name="priceDzd" type="number" min="1" max="100000000" step="1" required></div>
+                <div class="field"><label for="serviceUnit" data-fr="Unité (nuit, plat…)" data-ar="الوحدة (ليلة، طبق...)">Unité (nuit, plat…)</label><input id="serviceUnit" name="unit" maxlength="50" value="prestation"></div>
+                <div class="field"><label for="serviceImage" data-fr="Photo (URL HTTPS)" data-ar="الصورة (رابط HTTPS)">Photo (URL HTTPS)</label><input id="serviceImage" name="imageUrl" type="url" placeholder="https://"></div>
+                <div class="field full"><label for="serviceDescription" data-fr="Description" data-ar="الوصف">Description</label><textarea id="serviceDescription" name="descriptionFr" maxlength="2000"></textarea></div>
+                <div class="field full"><label for="serviceDescriptionAr" data-fr="Description en arabe" data-ar="الوصف بالعربية">Description en arabe</label><textarea id="serviceDescriptionAr" name="descriptionAr" maxlength="2000" dir="auto"></textarea></div>
+                <div class="form-actions"><button class="button" type="submit" data-fr="Soumettre pour validation" data-ar="إرسال للمراجعة">Soumettre pour validation</button></div>
+              </form>
+            </div>
+          </section>
+        </div>
+        <section class="panel" id="availability">
+          <div class="panel-head"><h2 data-fr="Disponibilités hebdomadaires" data-ar="أوقات التوفر الأسبوعية">Disponibilités hebdomadaires</h2></div>
+          <div class="panel-body">
+            <form id="availabilityForm"><div id="availabilityRows"></div><button class="button" type="submit" style="margin-top:14px" data-fr="Enregistrer les disponibilités" data-ar="حفظ أوقات التوفر">Enregistrer les disponibilités</button></form>
+          </div>
+        </section>
+        <section class="panel" id="notifications">
+          <div class="panel-head"><h2 data-fr="Notifications" data-ar="الإشعارات">Notifications</h2></div>
+          <div class="panel-body" id="notificationsList"><div class="empty" data-fr="Chargement…" data-ar="جارٍ التحميل…">Chargement…</div></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/dashboard.js" defer></script>
+</body>
+</html>
